@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="15.0" stylesheets="@css/style.css" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="main.java.controller.MenuTableController">
+    <padding>
+        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+    </padding>
+    <children>
+        <!-- Form Layout Area untuk Menu -->
+        <GridPane hgap="10.0" vgap="10.0">
+            <padding>
+                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+            </padding>
+            <children>
+                <Label text="Nama:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <TextField fx:id="namaField" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                <Label text="Kategori:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <ComboBox fx:id="kategoriComboBox" value="Udon" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                    <items>
+                        <FXCollections fx:factory="observableArrayList">
+                            <String fx:value="Udon" />
+                            <String fx:value="Lauk" />
+                            <String fx:value="Tempura" />
+                            <String fx:value="Minuman" />
+                            <String fx:value="PaketTempura" />
+                        </FXCollections>
+                    </items>
+                </ComboBox>
+
+                <Label text="Harga:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                <TextField fx:id="hargaField" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                <!-- Khusus PaketTempura -->
+                <Label fx:id="lblBonus" text="Bonus:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                <TextField fx:id="bonusField" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+                <Label fx:id="lblJumlahBonus" text="Jumlah Bonus:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                <TextField fx:id="jumlahBonusField" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+
+                <!-- Tombol Aksi CRUD -->
+                <HBox spacing="10.0" GridPane.columnIndex="1" GridPane.rowIndex="5">
+                    <children>
+                        <Button onAction="#handleSubmit" styleClass="btn-primary" text="Submit" />
+                        <Button onAction="#handleUpdate" styleClass="btn-primary" text="Update" />
+                        <Button onAction="#handleDelete" styleClass="btn-primary" text="Delete" />
+                    </children>
+                </HBox>
+            </children>
+        </GridPane>
+
+        <!-- TableView Area untuk Menu -->
+        <TableView fx:id="menuTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colId" prefWidth="50.0" text="ID" />
+                <TableColumn fx:id="colNama" prefWidth="180.0" text="Nama" />
+                <TableColumn fx:id="colKategori" prefWidth="110.0" text="Kategori" />
+                <TableColumn fx:id="colHarga" prefWidth="100.0" text="Harga" />
+                <TableColumn fx:id="colLainnya" prefWidth="250.0" text="Lainnya" />
+            </columns>
+        </TableView>
+    </children>
+</VBox>

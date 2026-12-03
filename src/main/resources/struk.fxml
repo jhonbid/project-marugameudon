@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="12.0" styleClass="struk-root" stylesheets="@css/style.css"
+      xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="main.java.controller.StrukController">
+    <padding>
+        <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+    </padding>
+    <children>
+        <TextArea fx:id="strukArea" editable="false" prefColumnCount="36" prefRowCount="18" styleClass="struk-text" />
+        <Button maxWidth="Infinity" mnemonicParsing="false" onAction="#handleTutup" styleClass="btn-primary" text="Tutup" />
+    </children>
+</VBox>

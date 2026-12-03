@@ -1,0 +1,64 @@
+/* Login form */
+.login-root {
+    -fx-background-color: white;
+}
+
+.login-title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.text-field:focused,
+.password-field:focused {
+    -fx-focus-color: #4a90d9;
+    -fx-faint-focus-color: transparent;
+}
+
+/* Tombol biru (Sign In, Submit, Update, Delete) */
+.btn-primary {
+    -fx-background-color: #4a90d9;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+}
+
+.btn-primary:hover {
+    -fx-background-color: #3b7bc0;
+}
+
+/* Sidebar dashboard */
+.sidebar {
+    -fx-background-color: #2f3e50;
+}
+
+.sidebar-title {
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.sidebar-greeting {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.sidebar-button {
+    -fx-background-color: #e8e8e8;
+    -fx-text-fill: #333333;
+    -fx-background-radius: 3;
+    -fx-cursor: hand;
+}
+
+.sidebar-button:hover {
+    -fx-background-color: #ffffff;
+}
+
+/* Tampilan struk (struk.fxml) */
+.struk-root {
+    -fx-background-color: #f4f4f4;
+}
+
+.struk-text {
+    -fx-font-family: monospace;
+}

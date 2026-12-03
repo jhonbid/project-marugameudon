@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="15.0" stylesheets="@css/style.css" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="main.java.controller.HitungPesananController">
+    <padding>
+        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+    </padding>
+    <children>
+        <!-- 1. Form: pilih menu dan jumlah (daftarMenu + daftarJumlah) -->
+        <GridPane hgap="10.0" vgap="10.0">
+            <padding>
+                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+            </padding>
+            <children>
+                <Label text="Menu:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <ComboBox fx:id="menuComboBox" prefWidth="300.0" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                <Label text="Jumlah:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <TextField fx:id="jumlahField" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                <HBox spacing="10.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                    <children>
+                        <Button onAction="#handleTambah" styleClass="btn-primary" text="Tambah" />
+                        <Button onAction="#handleHapusItem" styleClass="btn-primary" text="Hapus Item" />
+                        <Button onAction="#handleKosongkan" styleClass="btn-primary" text="Kosongkan" />
+                    </children>
+                </HBox>
+            </children>
+        </GridPane>
+
+        <!-- 2. Isi pesanan yang sedang dibuat -->
+        <TableView fx:id="keranjangTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colNo" prefWidth="40.0" text="No" />
+                <TableColumn fx:id="colItemNama" prefWidth="200.0" text="Menu" />
+                <TableColumn fx:id="colItemKategori" prefWidth="110.0" text="Kategori" />
+                <TableColumn fx:id="colItemJumlah" prefWidth="70.0" text="Jumlah" />
+                <TableColumn fx:id="colItemHarga" prefWidth="100.0" text="Harga" />
+                <TableColumn fx:id="colItemSubtotal" prefWidth="110.0" text="Subtotal" />
+            </columns>
+        </TableView>
+
+        <!-- 3. Rincian + pembayaran -->
+        <GridPane hgap="10.0" vgap="6.0">
+            <padding>
+                <Insets bottom="0.0" left="10.0" right="10.0" top="0.0" />
+            </padding>
+            <children>
+                <Label fx:id="lblSubtotal" text="Subtotal : Rp 0" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <Label fx:id="lblPajak" text="PPN 11% : Rp 0" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <Label fx:id="lblTotal" text="TOTAL : Rp 0" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+
+                <Label text="Bayar:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                <HBox spacing="10.0" GridPane.columnIndex="0" GridPane.rowIndex="4">
+                    <children>
+                        <TextField fx:id="bayarField" promptText="Uang yang dibayarkan" onAction="#handleBayar" />
+                        <Button onAction="#handleBayar" styleClass="btn-primary" text="Bayar &amp; Simpan" />
+                    </children>
+                </HBox>
+            </children>
+        </GridPane>
+
+    </children>
+</VBox>
